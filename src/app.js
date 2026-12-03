@@ -2,19 +2,25 @@ const express = require("express");
 const helmet = require("helmet");
 const cors = require("cors");
 const { rateLimit } = require("express-rate-limit");
+
 const healthRouter = require("./routes/health");
+const adminAuthRouter = require("./routes/adminAuth");
+
 const { notFound, errorHandler } = require("./middleware/errors");
 
 const app = express();
 
 app.disable("x-powered-by");
 app.use(helmet());
+
 app.use(cors({
   origin: process.env.CORS_ORIGIN || "http://localhost:3000",
   methods: ["GET", "POST", "PATCH", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 app.use(express.json({ limit: "32kb" }));
+
 app.use(rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
@@ -31,6 +37,8 @@ app.get("/", (_req, res) => {
 });
 
 app.use("/api/health", healthRouter);
+app.use("/api/admin/auth", adminAuthRouter);
+
 app.use(notFound);
 app.use(errorHandler);
 
