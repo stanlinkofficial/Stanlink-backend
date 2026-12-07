@@ -5,6 +5,8 @@ const { rateLimit } = require("express-rate-limit");
 
 const healthRouter = require("./routes/health");
 const adminAuthRouter = require("./routes/adminAuth");
+const adminPackagesRouter = require("./routes/adminPackages");
+const adminCustomersRouter = require("./routes/adminCustomers");
 
 const { notFound, errorHandler } = require("./middleware/errors");
 
@@ -38,6 +40,8 @@ app.get("/", (_req, res) => {
 
 app.use("/api/health", healthRouter);
 app.use("/api/admin/auth", adminAuthRouter);
+app.use("/api/admin/packages", adminPackagesRouter);
+app.use("/api/admin/customers", adminCustomersRouter);
 
 app.use(notFound);
 app.use(errorHandler);
