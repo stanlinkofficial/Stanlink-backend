@@ -1,4 +1,5 @@
 const express = require("express");
+const path = require("node:path");
 const helmet = require("helmet");
 const cors = require("cors");
 const { rateLimit } = require("express-rate-limit");
@@ -8,6 +9,12 @@ const adminAuthRouter = require("./routes/adminAuth");
 const adminPackagesRouter = require("./routes/adminPackages");
 const adminCustomersRouter = require("./routes/adminCustomers");
 const adminRoutersRouter = require("./routes/adminRouters");
+const adminVouchersRouter = require("./routes/adminVouchers");
+const adminPaymentsRouter = require("./routes/adminPayments");
+const adminGatewaysRouter = require("./routes/adminGateways");
+const adminGatewayEventsRouter = require("./routes/adminGatewayEvents");
+const adminNetworkDevicesRouter = require("./routes/adminNetworkDevices");
+const adminAIRouter = require("./routes/adminAI");
 
 const { notFound, errorHandler } = require("./middleware/errors");
 
@@ -31,19 +38,19 @@ app.use(rateLimit({
   legacyHeaders: false
 }));
 
-app.get("/", (_req, res) => {
-  res.json({
-    name: "STAN WIFI API",
-    status: "running",
-    version: "1.0.0"
-  });
-});
-
 app.use("/api/health", healthRouter);
 app.use("/api/admin/auth", adminAuthRouter);
 app.use("/api/admin/packages", adminPackagesRouter);
 app.use("/api/admin/customers", adminCustomersRouter);
 app.use("/api/admin/routers", adminRoutersRouter);
+app.use("/api/admin/vouchers", adminVouchersRouter);
+app.use("/api/admin/payments", adminPaymentsRouter);
+app.use("/api/admin/gateways", adminGatewaysRouter);
+app.use("/api/admin/gateway-events", adminGatewayEventsRouter);
+app.use("/api/admin/network-devices", adminNetworkDevicesRouter);
+app.use("/api/admin/ai", adminAIRouter);
+
+app.use(express.static(path.join(__dirname, "../public")));
 
 app.use(notFound);
 app.use(errorHandler);

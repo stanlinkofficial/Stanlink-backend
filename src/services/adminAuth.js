@@ -3,6 +3,7 @@ const bcrypt = require("bcryptjs");
 const { supabase } = require("../config/supabase");
 
 const SESSION_DURATION_HOURS = 8;
+const MAX_FAILED_ATTEMPTS = 3;
 
 function hashToken(token) {
   return crypto.createHash("sha256").update(token).digest("hex");
@@ -11,14 +12,23 @@ function hashToken(token) {
 async function loginAdmin(username, password) {
   const { data: admin, error } = await supabase
     .from("admins")
-    .select("id, username, password_hash, role, is_active")
+    .select("id, username, password_hash, role, is_active, failed_login_attempts, locked_until")
     .eq("username", username)
     .maybeSingle();
 
   if (error) throw new Error("Authentication service unavailable");
 
-  if (!admin || !admin.is_active) {
-    return null;
+  if (!admin || !admin.is_active) return null;
+
+  if (admin.locked_until) {
+    const lockTime = new Date(admin.locked_until).getTime();
+
+    if (lockTime > Date.now()) {
+      return {
+        locked: true,
+        lockUntil: admin.locked_until
+      };
+    }
   }
 
   const passwordValid = await bcrypt.compare(
@@ -26,7 +36,36 @@ async function loginAdmin(username, password) {
     admin.password_hash
   );
 
-  if (!passwordValid) return null;
+  if (!passwordValid) {
+    const { data, error: attemptError } = await supabase.rpc(
+      "record_admin_failed_login",
+      { p_admin_id: admin.id }
+    );
+
+    if (attemptError) {
+      throw new Error("Could not record failed login");
+    }
+
+    const attempt = Array.isArray(data) ? data[0] : data;
+
+    if (attempt && attempt.attempts >= MAX_FAILED_ATTEMPTS) {
+      return {
+        locked: true,
+        lockUntil: attempt.lock_until
+      };
+    }
+
+    return null;
+  }
+
+  const { error: resetError } = await supabase.rpc(
+    "reset_admin_failed_login",
+    { p_admin_id: admin.id }
+  );
+
+  if (resetError) {
+    throw new Error("Could not reset login attempts");
+  }
 
   const token = crypto.randomBytes(32).toString("hex");
   const tokenHash = hashToken(token);

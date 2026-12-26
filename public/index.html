@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="STANLINK Admin Login">
+  <title>STANLINK | Admin Login</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/login.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <section class="login-card">
+      <div class="brand-icon">
+  <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="STANLINK Wi-Fi logo">
+    <path d="M5 17 Q24 0 43 17" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    <path d="M11 24 Q24 12 37 24" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    <path d="M17 31 Q24 25 31 31" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="24" cy="39" r="3" fill="white"/>
+  </svg>
+</div>
+
+      <h1>STANLINK</h1>
+      <p class="subtitle">ADMINISTRATION PORTAL</p>
+
+      <div class="divider"></div>
+
+      <h2>Welcome back</h2>
+      <p class="description">Sign in to manage your Wi-Fi network.</p>
+
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          placeholder="Enter your username"
+          autocomplete="username"
+          maxlength="100"
+          required
+        >
+
+        <label for="password">Password</label>
+        <div class="password-box">
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            maxlength="128"
+            required
+          >
+          <button
+            type="button"
+            id="togglePassword"
+            class="toggle-password"
+            aria-label="Show password"
+            aria-pressed="false"
+          >Show</button>
+        </div>
+
+        <p id="loginMessage" class="message" role="alert" aria-live="polite"></p>
+
+        <button id="loginButton" class="login-button" type="submit">
+          Sign In
+        </button>
+      </form>
+
+      <p class="footer">STANLINK &copy; 2026</p>
+      <p class="security">Secure administrator access</p>
+    </section>
+  </main>
+</body>
+</html>

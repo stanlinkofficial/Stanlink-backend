@@ -9,3 +9,19 @@ coverage/
 # Ignore all environment and secret files
 .env*
 !.env.example
+
+# Keep local backups out of Git
+backups/
+*.backup
+*.bak
+
+# Ignore versioned local backup files
+*.before-*
+
+*.backup*
+
+# Ignore local backup archives
+*.tar.gz
+
+# Ignore temporary source backups
+*.after-number-words

@@ -1,20 +1,24 @@
 const router = require("express").Router();
 const { z } = require("zod");
-const { loginAdmin, hashToken } = require("../services/adminAuth");
+const { loginAdmin } = require("../services/adminAuth");
 const { supabase } = require("../config/supabase");
 const { requireAdmin } = require("../middleware/requireAdmin");
+
+const GENERIC_LOGIN_ERROR = "Something went wrong.";
 
 const loginSchema = z.object({
   username: z.string().trim().min(1).max(100),
   password: z.string().min(1).max(128)
 });
 
-router.post("/login", async (req, res, next) => {
+router.post("/login", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+
   try {
     const parsed = loginSchema.safeParse(req.body);
 
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid login details" });
+      return res.status(400).json({ error: GENERIC_LOGIN_ERROR });
     }
 
     const result = await loginAdmin(
@@ -22,13 +26,13 @@ router.post("/login", async (req, res, next) => {
       parsed.data.password
     );
 
-    if (!result) {
-      return res.status(401).json({
-        error: "Invalid username or password"
-      });
+    if (result && result.locked) {
+      return res.status(429).json({ error: GENERIC_LOGIN_ERROR });
     }
 
-    res.setHeader("Cache-Control", "no-store");
+    if (!result) {
+      return res.status(401).json({ error: GENERIC_LOGIN_ERROR });
+    }
 
     return res.json({
       status: "success",
@@ -38,7 +42,12 @@ router.post("/login", async (req, res, next) => {
       admin: result.admin
     });
   } catch (error) {
-    next(error);
+    console.error(
+      "[ADMIN_LOGIN] Login request failed:",
+      error?.message || "Unknown error"
+    );
+
+    return res.status(500).json({ error: GENERIC_LOGIN_ERROR });
   }
 });
 

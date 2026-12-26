@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <title>STANLINK | Admin Dashboard</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+  <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="STANLINK Wi-Fi logo">
+    <path d="M5 17 Q24 0 43 17" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    <path d="M11 24 Q24 12 37 24" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    <path d="M17 31 Q24 25 31 31" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="24" cy="39" r="3" fill="white"/>
+  </svg>
+</div>
+        <div>
+          <h2>STANLINK</h2>
+          <small>ADMINISTRATION</small>
+        </div>
+      </div>
+
+      <nav>
+        <p class="nav-label">MAIN MENU</p>
+        <button class="nav-item active" data-page="overview">▦ Overview</button>
+        <button class="nav-item" data-page="customers">♙ Customers</button>
+        <button class="nav-item" data-page="packages">▣ Packages</button>
+        <button class="nav-item" data-page="routers">⌁ Routers</button>
+        <button class="nav-item" data-page="vouchers">▤ Vouchers</button>
+
+        <p class="nav-label">MANAGEMENT</p>
+        <button class="nav-item" data-page="payments">◇ Payments</button>
+    <button class="nav-item" data-page="billing">▤ Billing & Invoices</button>
+        <button class="nav-item" data-page="reports">▥ Reports</button>
+        <button class="nav-item" data-page="settings">⚙ Settings</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="admin-info">
+          <div class="avatar">A</div>
+          <div>
+            <strong id="adminName">Administrator</strong>
+            <small id="adminRole">Admin</small>
+          </div>
+        </div>
+        <button id="logoutButton" class="logout-button">↪ Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuButton" class="menu-button">☰</button>
+        <div>
+          <h1 id="pageTitle">Overview</h1>
+          <p>Welcome to STANLINK management system</p>
+        </div>
+        <div class="status">
+          <span class="status-dot"></span> System
+        </div>
+      </header>
+
+      <section class="content">
+        <div id="message" class="message">Loading dashboard...</div>
+
+        <section id="overviewPage" class="page-section">
+          <div class="welcome-card">
+            <div>
+              <span>STANLINK ADMIN PANEL</span>
+              <h2>Network Overview</h2>
+              <p>Manage your Wi-Fi business from one place.</p>
+            </div>
+            <div class="welcome-actions">
+              <div class="welcome-symbol" aria-label="STANLINK Wi-Fi">
+  <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5 17 Q24 0 43 17" fill="none" stroke="#60b5ff" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M11 24 Q24 12 37 24" fill="none" stroke="#60b5ff" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M17 31 Q24 25 31 31" fill="none" stroke="#60b5ff" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="24" cy="39" r="3" fill="#ffffff"/>
+  </svg>
+</div>
+            </div>
+          </div>
+
+
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span>Total Customers</span>
+              <strong id="customerCount">—</strong>
+              <small>Registered customers</small>
+            </article>
+            <article class="stat-card">
+              <span>Active Packages</span>
+              <strong id="packageCount">—</strong>
+              <small>Available packages</small>
+            </article>
+            <article class="stat-card">
+              <span>Routers</span>
+              <strong id="routerCount">—</strong>
+              <small>Registered routers</small>
+            </article>
+            <article class="stat-card">
+              <span>Vouchers</span>
+              <strong id="voucherCount">—</strong>
+              <small>Generated vouchers</small>
+            </article>
+          </div>
+
+          <div class="system-ai-actions">
+            <button type="button" id="aiLaunchButton" class="ai-launch-button">
+              <span>✨</span> AI
+            </button>
+          </div>
+
+          <section id="aiChatPanel" class="ai-chat-panel hidden">
+            <div class="ai-chat-header">
+              <div>
+                <h3>✨ STANLINK AI</h3>
+                <p>Your smart business assistant</p>
+              </div>
+              <button type="button" id="aiCloseButton" class="ai-close-button">Close</button>
+            </div>
+
+            <div id="aiChatMessages" class="ai-chat-messages" aria-live="polite">
+              <div class="ai-message assistant">
+                Habari! Karibu STANLINK AI. Unaweza kuniuliza kuhusu routers, customers, billing, vouchers na payments.
+              </div>
+            </div>
+
+            <form id="aiChatForm" class="ai-chat-form">
+              <input id="aiChatInput" type="text" maxlength="1000"
+                placeholder="Andika swali lako hapa..." required autocomplete="off">
+              <button id="aiSendButton" type="submit">Send</button>
+            </form>
+            <p class="ai-chat-note">STANLINK AI • Kiswahili na English</p>
+          </section>
+
+          <div class="panel">
+            <h3>System Information</h3>
+            <div class="info-row">
+              <span>Authentication</span>
+              <strong class="online">Verified</strong>
+            </div>
+            <div class="info-row">
+              <span>Database</span>
+              <strong id="databaseStatus">Checking...</strong>
+            </div>
+            <div class="info-row">
+              <span>Administrator</span>
+              <strong id="adminDisplay">—</strong>
+            </div>
+          </div>
+        </section>
+
+        <section id="modulePage" class="page-section hidden">
+          <div class="panel">
+            <h3 id="moduleTitle">Module</h3>
+            <p id="moduleDescription"></p>
+            <div id="moduleContent">Select a module to view its information.</div>
+          </div>
+        </section>
+      </section>
+
+      <footer>STANLINK © 2026 | Secure Network Management</footer>
+    </main>
+  </div>
+</body>
+</html>

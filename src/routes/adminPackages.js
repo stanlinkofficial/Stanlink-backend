@@ -22,16 +22,17 @@ const updateSchema = z.object(packageFields)
   .refine(data => Object.keys(data).length > 0);
 
 const packageColumns =
-  "id, name, description, price_tzs, duration_minutes, speed_limit_mbps, is_active, created_at, updated_at";
+  "id, admin_id, name, description, price_tzs, duration_minutes, speed_limit_mbps, is_active, created_at, updated_at";
 
 router.use(requireAdmin);
 
-// GET all packages
+// GET packages belonging to logged-in admin
 router.get("/", async (req, res, next) => {
   try {
     const { data, error } = await supabase
       .from("packages")
       .select(packageColumns)
+      .eq("admin_id", req.admin.id)
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -45,7 +46,7 @@ router.get("/", async (req, res, next) => {
   }
 });
 
-// CREATE package
+// CREATE package for logged-in admin
 router.post("/", async (req, res, next) => {
   try {
     const parsed = createSchema.safeParse(req.body);
@@ -59,7 +60,10 @@ router.post("/", async (req, res, next) => {
 
     const { data, error } = await supabase
       .from("packages")
-      .insert(parsed.data)
+      .insert({
+        ...parsed.data,
+        admin_id: req.admin.id
+      })
       .select(packageColumns)
       .single();
 
@@ -74,11 +78,10 @@ router.post("/", async (req, res, next) => {
   }
 });
 
-// UPDATE package
+// UPDATE only packages belonging to logged-in admin
 router.patch("/:id", async (req, res, next) => {
   try {
-    const idSchema = z.string().uuid();
-    const validId = idSchema.safeParse(req.params.id);
+    const validId = z.string().uuid().safeParse(req.params.id);
     const parsed = updateSchema.safeParse(req.body);
 
     if (!validId.success) {
@@ -96,6 +99,7 @@ router.patch("/:id", async (req, res, next) => {
       .from("packages")
       .update(parsed.data)
       .eq("id", validId.data)
+      .eq("admin_id", req.admin.id)
       .select(packageColumns)
       .maybeSingle();
 
@@ -114,7 +118,7 @@ router.patch("/:id", async (req, res, next) => {
   }
 });
 
-// DEACTIVATE package (soft delete)
+// DEACTIVATE only packages belonging to logged-in admin
 router.delete("/:id", async (req, res, next) => {
   try {
     const validId = z.string().uuid().safeParse(req.params.id);
@@ -127,6 +131,7 @@ router.delete("/:id", async (req, res, next) => {
       .from("packages")
       .update({ is_active: false })
       .eq("id", validId.data)
+      .eq("admin_id", req.admin.id)
       .select(packageColumns)
       .maybeSingle();
 

@@ -54,8 +54,8 @@ async function main() {
   try {
     console.log("\nSTAN WIFI - ADMIN LOGIN TEST\n");
 
-    const username = await ask("Owner username: ");
-    const password = await askHidden("Owner password (hidden): ");
+    const username = await ask("Admin username: ");
+    const password = await askHidden("Admin password (hidden): ");
 
     const response = await fetch(
       "http://127.0.0.1:3000/api/admin/auth/login",

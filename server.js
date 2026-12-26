@@ -5,7 +5,7 @@ const { validateEnvironment } = require("./src/config/env");
 
 const config = validateEnvironment();
 const server = app.listen(config.port, () => {
-  console.log(`STAN WIFI API listening on port ${config.port}`);
+  console.log(`STANLINK API listening on port ${config.port}`);
 });
 
 function shutdown(signal) {
